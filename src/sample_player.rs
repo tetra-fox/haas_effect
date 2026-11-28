@@ -19,8 +19,10 @@ impl SamplePlayer {
 
   pub fn from_f32_le_bytes(bytes: &[u8], channels: usize) -> Self {
     let samples = bytes
-      .chunks_exact(std::mem::size_of::<f32>())
-      .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
+      .as_chunks::<{ size_of::<f32>() }>()
+      .0
+      .iter()
+      .map(|b| f32::from_le_bytes(*b))
       .collect();
 
     Self::new(samples, channels)

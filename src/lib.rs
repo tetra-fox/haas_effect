@@ -282,4 +282,10 @@ impl Vst3Plugin for HaasEffect {
 }
 
 nih_export_clap!(HaasEffect);
-nih_export_vst3!(HaasEffect);
+// vst3-sys's vtable! ends an expression with a semicolon, rust-lang/rust#79813
+// TODO: remove once RustAudio/vst3-sys drops it from com/src/lib.rs
+#[allow(semicolon_in_expressions_from_non_local_macros)]
+mod vst3_export {
+  use super::*;
+  nih_export_vst3!(HaasEffect);
+}
