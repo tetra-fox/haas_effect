@@ -1,0 +1,31 @@
+# a v* tag makes a draft release with the plugin bundled for each platform, to be published by
+# hand. run by hand it only bundles the plugin and keeps the bundles as the run's artifacts
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'push'
+    uses: tetra-fox/ci/.github/workflows/release-check.yml@424defaf4714eeaeadfefd8afb6f1edd3bf14527 # v0.1.0
+
+  bundles:
+    uses: tetra-fox/ci/.github/workflows/plugin-bundles.yml@424defaf4714eeaeadfefd8afb6f1edd3bf14527 # v0.1.0
+    with:
+      plugin: haas_effect
+
+  release:
+    if: github.event_name == 'push'
+    needs: [check, bundles]
+    uses: tetra-fox/ci/.github/workflows/draft-release.yml@424defaf4714eeaeadfefd8afb6f1edd3bf14527 # v0.1.0
+    permissions:
+      contents: write
+    with:
+      artifacts: ${{ needs.bundles.outputs.artifact }}
+      files: haas_effect-*.zip
