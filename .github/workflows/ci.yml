@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   ci:
-    uses: tetra-fox/ci/.github/workflows/check.yml@424defaf4714eeaeadfefd8afb6f1edd3bf14527 # v0.1.0
+    uses: tetra-fox/ci/.github/workflows/check.yml@main

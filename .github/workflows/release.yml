@@ -13,17 +13,17 @@ permissions:
 jobs:
   check:
     if: github.event_name == 'push'
-    uses: tetra-fox/ci/.github/workflows/release-check.yml@424defaf4714eeaeadfefd8afb6f1edd3bf14527 # v0.1.0
+    uses: tetra-fox/ci/.github/workflows/release-check.yml@main
 
   bundles:
-    uses: tetra-fox/ci/.github/workflows/plugin-bundles.yml@424defaf4714eeaeadfefd8afb6f1edd3bf14527 # v0.1.0
+    uses: tetra-fox/ci/.github/workflows/plugin-bundles.yml@main
     with:
       plugin: haas_effect
 
   release:
     if: github.event_name == 'push'
     needs: [check, bundles]
-    uses: tetra-fox/ci/.github/workflows/draft-release.yml@424defaf4714eeaeadfefd8afb6f1edd3bf14527 # v0.1.0
+    uses: tetra-fox/ci/.github/workflows/draft-release.yml@main
     permissions:
       contents: write
     with:
